@@ -1,0 +1,1331 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubre Asientos | Gomez</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(160deg, #222222d2, #1a1a1a);
+        background-size: cover;
+        background-attachment: fixed;
+        color: #e5e5e5;
+      }
+      header {
+        text-align: center;
+        padding: 24px 20px 18px;
+        background: linear-gradient(160deg, #222222d2, #1a1a1a);
+        border-bottom: 1px solid #333;
+      }
+      .logo-space {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 20px;
+        border: 2px dashed #555;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        font-size: 0.9rem;
+      }
+      .header-logo {
+        display: block;
+        width: min(220px, 70vw);
+        aspect-ratio: 1;
+        object-fit: contain;
+        height: auto;
+        margin: 0 auto;
+        mix-blend-mode: screen;
+      }
+      h2 {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 2.2rem;
+        color: #b5b5b5;
+      }
+      h4 {
+        text-align: center;
+        margin-top: 40px;
+        color: #9cc4ff;
+      }
+      .container {
+        max-width: 950px;
+        margin: auto;
+        padding: 20px;
+      }
+      .card {
+        background: rgba(27, 27, 27, 0.65);
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(45, 45, 45, 0.6);
+      }
+      .card h3 {
+        margin-top: 0;
+        color: #d0d0d0;
+        font-size: 1.6rem;
+        border-bottom: 1px solid #333;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #2d2d2d;
+        font-size: 1.1rem;
+      }
+      footer {
+        text-align: center;
+        padding: 25px;
+        margin-top: 50px;
+        background: #0d0d0d;
+        color: #777;
+        font-size: 0.9rem;
+        border-top: 1px solid #333;
+      }
+      .subtitle {
+        margin-top: 6px;
+        font-size: 0.95rem;
+        color: #888;
+      }
+
+      h6 {
+        margin: 8px 0;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #9cc4ff;
+        letter-spacing: 0.5px;
+      }
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 8px 16px;
+        padding: 6px 24px;
+        background-color: #000;
+        border-bottom: 1px solid #333;
+      }
+      .nav-logo {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .nav-logo img {
+        display: block;
+        width: 280px;
+        max-height: 100px;
+        object-fit: contain;
+      }
+      .menu-toggle {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        display: block;
+        width: 54px;
+        padding: 7px 12px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 27px;
+        height: 3px;
+        margin: 5px auto;
+        border-radius: 2px;
+        background: #fff;
+      }
+      .navbar ul {
+        display: none;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        list-style: none;
+        margin: 0;
+        padding: 12px 0 14px;
+      }
+      .navbar.open ul {
+        display: flex;
+      }
+      .navbar a:not(.nav-logo) {
+        color: #fff;
+        font-size: 1.05rem;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        transition: color 0.2s;
+      }
+      .navbar a:hover {
+        color: #00adee;
+      }
+      @media (max-width: 700px) {
+        .navbar {
+          padding: 5px 12px;
+        }
+        .nav-logo img {
+          width: 250px;
+          max-height: 90px;
+        }
+      }
+      .intro {
+        padding: clamp(48px, 9vw, 100px) 20px 56px;
+        text-align: center;
+        background: radial-gradient(
+          ellipse at top,
+          rgba(0, 173, 238, 0.12),
+          transparent 55%
+        );
+      }
+      .intro-inner {
+        max-width: 850px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        color: #00adee;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+      .intro h1 {
+        margin: 14px 0;
+        color: #f4f7fb;
+        font-size: clamp(2.1rem, 5vw, 3.8rem);
+        line-height: 1.12;
+      }
+      .intro-copy {
+        max-width: 700px;
+        margin: 0 auto;
+        color: #b7bdc6;
+        font-size: 1.08rem;
+        line-height: 1.8;
+      }
+      .intro-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .action-link {
+        display: inline-block;
+        padding: 12px 22px;
+        border: 1px solid #00adee;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .action-link.primary {
+        background: #00adee;
+        color: #07131a;
+      }
+      .action-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 173, 238, 0.2);
+      }
+      .service-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 950px;
+        margin: 0 auto;
+        padding: 0 20px 26px;
+      }
+      .service-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 230px;
+        box-sizing: border-box;
+        padding: clamp(25px, 5vw, 46px);
+        overflow: hidden;
+        border: 1px solid #343a40;
+        border-radius: 16px;
+        background: linear-gradient(130deg, #171a1d, #0b0c0e);
+      }
+      .seats-card {
+        background-image:
+          linear-gradient(
+            90deg,
+            rgba(7, 9, 12, 0.96) 0%,
+            rgba(7, 9, 12, 0.83) 48%,
+            rgba(7, 9, 12, 0.38) 100%
+          ),
+          url('cubre.jpg');
+        background-position:
+          center,
+          center 55%;
+        background-size: cover;
+      }
+
+      .tint-card {
+        background-image:
+          linear-gradient(
+            90deg,
+            rgba(7, 9, 12, 0.94) 0%,
+            rgba(7, 9, 12, 0.76) 48%,
+            rgba(7, 9, 12, 0.34) 100%
+          ),
+          url('polarizado.jpg');
+        background-position:
+          center,
+          center 48%;
+        background-size: cover;
+      }
+      .service-card .service-kicker {
+        color: #00adee;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .service-card h2 {
+        max-width: 700px;
+        margin: 8px 0 10px;
+        text-align: left;
+        color: #f1f3f5;
+        font-size: clamp(1.4rem, 3vw, 1.8rem);
+        line-height: 1.25;
+      }
+      .service-card p {
+        max-width: 700px;
+        margin: 0;
+        color: #c0c6ce;
+        line-height: 1.7;
+      }
+      .service-link {
+        align-self: flex-start;
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 18px;
+        border-radius: 6px;
+        background: #00adee;
+        color: #06131a;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .mats-card {
+        background-image:
+          linear-gradient(
+            90deg,
+            rgba(7, 9, 12, 0.94) 0%,
+            rgba(7, 9, 12, 0.76) 48%,
+            rgba(7, 9, 12, 0.34) 100%
+          ),
+          url('tapete.jpg');
+        background-position:
+          center,
+          center 52%;
+        background-size: cover;
+      }
+      .service-link.coming-soon {
+        cursor: default;
+        border: 1px solid #00adee;
+        background: rgb(0, 174, 238);
+        color: #000000;
+      }
+      .service-link.coming-soon:hover {
+        transform: none;
+        background: #48c9f5;
+      }
+      .service-link:hover {
+        background: #48c9f5;
+        transform: translateY(-2px);
+      }
+
+      .options-line {
+        max-width: 950px;
+        margin: 0 auto;
+        padding: 12px 20px 36px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .option-chip {
+        padding: 8px 13px;
+        border: 1px solid #353b41;
+        border-radius: 999px;
+        color: #c7cdd4;
+        font-size: 0.88rem;
+      }
+      .section-heading {
+        margin: 22px 0 8px;
+        text-align: center;
+        color: #f1f3f5;
+      }
+      .section-note {
+        margin: 0 0 26px;
+        text-align: center;
+        color: #929aa3;
+      }
+      @media (max-width: 650px) {
+        .service-grid {
+          grid-template-columns: 1fr;
+        }
+        .service-card {
+          padding: 21px;
+        }
+        .intro-copy {
+          font-size: 1rem;
+        }
+      }
+      .whatsapp-float {
+        position: fixed;
+        right: max(20px, env(safe-area-inset-right));
+        bottom: max(20px, env(safe-area-inset-bottom));
+        z-index: 2000;
+        display: flex;
+        width: 62px;
+        height: 62px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #25d366;
+        color: #fff;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .whatsapp-float:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+      }
+      .whatsapp-float svg {
+        width: 34px;
+        height: 34px;
+        fill: currentColor;
+      }
+      @media (max-width: 600px) {
+        .whatsapp-float {
+          right: max(16px, env(safe-area-inset-right));
+          bottom: max(16px, env(safe-area-inset-bottom));
+          width: 58px;
+          height: 58px;
+        }
+        .whatsapp-float svg {
+          width: 32px;
+          height: 32px;
+        }
+      }
+      footer {
+        margin-top: 50px;
+        padding: 42px 20px 22px;
+
+        background: #000000;
+        color: #e8f0f5;
+        text-align: center;
+      }
+      .footer-info {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        max-width: 960px;
+        margin: 0 auto 28px;
+      }
+      .footer-section h3 {
+        margin: 0 0 10px;
+        color: #00adee;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+      }
+      .footer-section p {
+        margin: 0;
+        color: #e8f0f5;
+        font-size: 0.92rem;
+        line-height: 1.8;
+        letter-spacing: 1px;
+      }
+      .footer-section a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .copyright {
+        margin: 0;
+        color: #8a9aa5;
+        font-size: 0.82rem;
+        letter-spacing: 1px;
+      }
+      @media (max-width: 650px) {
+        .footer-info {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+      }
+      .catalog-section {
+        max-width: 1000px;
+        margin: 24px auto 70px;
+        padding: 0 20px;
+        scroll-margin-top: 24px;
+      }
+      .carousel-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+      .carousel-heading .eyebrow {
+        color: #00adee;
+      }
+      .carousel-heading h2 {
+        margin: 8px 0 4px;
+        text-align: left;
+        color: #f1f3f5;
+      }
+      .carousel-heading p {
+        margin: 0;
+        color: #929aa3;
+      }
+      .carousel-controls {
+        display: flex;
+        gap: 10px;
+      }
+      .carousel-arrow {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border: 1px solid #00adee;
+        border-radius: 50%;
+        background: #111518;
+        color: #00adee;
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.2s;
+      }
+      .carousel-arrow:hover {
+        transform: translateY(-2px);
+        background: #00adee;
+        color: #07131a;
+      }
+      .carousel-track {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding: 2px 1px 12px;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+      .carousel-slide {
+        flex: 0 0 calc((100% - 32px) / 3);
+        aspect-ratio: 4 / 5;
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid #343a40;
+        border-radius: 14px;
+        background: #111518;
+        scroll-snap-align: start;
+      }
+      .carousel-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s;
+      }
+      .carousel-slide:hover img {
+        transform: scale(1.035);
+      }
+      @media (max-width: 800px) {
+        .carousel-slide {
+          flex-basis: calc((100% - 16px) / 2);
+        }
+      }
+      @media (max-width: 600px) {
+        .carousel-heading {
+          align-items: center;
+        }
+        .carousel-heading h2 {
+          font-size: 1.7rem;
+        }
+        .carousel-heading p {
+          font-size: 0.9rem;
+        }
+        .carousel-controls {
+          display: none;
+        }
+        .carousel-slide {
+          flex-basis: 82%;
+          aspect-ratio: 3 / 4;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a
+        class="nav-logo"
+        href="index.html"
+        aria-label="Gomez Cubre Asientos y Polarizado"
+        ><img src="logo-navbar.png" alt="Gomez Cubre Asientos y Polarizado"
+      /></a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="cubreasientos.html">Cubre Asientos</a></li>
+        <li><a href="polarizados.html">Polarizados</a></li>
+      </ul>
+    </nav>
+    <main>
+      <section class="intro">
+        <div class="intro-inner">
+          <span class="eyebrow">G&Oacute;MEZ &middot; CUBRE ASIENTOS</span>
+          <h1>CUBRE ASIENTOS</h1>
+          <p class="intro-copy">
+            Explora nuestros 5 diferentes estilos y personalizalos a tu gusto ,
+            partiendo de nuestros 3 tipos de materiales automatrices que son
+            tacto piel, tacto piel microperforado, tela y combinalos a tu gusto.
+          </p>
+        </div>
+      </section>
+      <section
+        class="catalog-section"
+        id="originales"
+        aria-labelledby="originales-title"
+      >
+        <div class="carousel-heading">
+          <div>
+            <span class="eyebrow">NUESTROS TRABAJOS</span>
+            <h2 id="originales-title">DISE&Ntilde;OS ORIGINALES</h2>
+            <p>Algunos ejemplos de cubreasientos que hemos realizado.</p>
+          </div>
+          <div class="carousel-controls">
+            <button
+              class="carousel-arrow"
+              id="originales-prev"
+              type="button"
+              aria-label="Fotos anteriores"
+            >
+              &#8249;
+            </button>
+            <button
+              class="carousel-arrow"
+              id="originales-next"
+              type="button"
+              aria-label="Fotos siguientes"
+            >
+              &#8250;
+            </button>
+          </div>
+        </div>
+        <div
+          class="carousel-track"
+          id="originales-track"
+          aria-label="Carrusel de diseños originales"
+        >
+          <figure class="carousel-slide">
+            <img
+              src="Originales/1.jpg"
+              alt="Cubreasientos de diseño original, foto 1"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/2.jpg"
+              alt="Cubreasientos de diseño original, foto 2"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/3.jpg"
+              alt="Cubreasientos de diseño original, foto 3"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/4.jpg"
+              alt="Cubreasientos de diseño original, foto 4"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/5.jpg"
+              alt="Cubreasientos de diseño original, foto 5"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/6.jpg"
+              alt="Cubreasientos de diseño original, foto 6"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/7.jpg"
+              alt="Cubreasientos de diseño original, foto 7"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/8.jpg"
+              alt="Cubreasientos de diseño original, foto 8"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/9.jpg"
+              alt="Cubreasientos de diseño original, foto 9"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/10.jpg"
+              alt="Cubreasientos de diseño original, foto 10"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/11.jpg"
+              alt="Cubreasientos de diseño original, foto 11"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/12.jpg"
+              alt="Cubreasientos de diseño original, foto 12"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/13.jpg"
+              alt="Cubreasientos de diseño original, foto 13"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/14.jpg"
+              alt="Cubreasientos de diseño original, foto 14"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/15.jpg"
+              alt="Cubreasientos de diseño original, foto 15"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Originales/16.jpg"
+              alt="Cubreasientos de diseño original, foto 16"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="catalog-section"
+        id="deportivo-sonrisa"
+        aria-labelledby="sonrisa-title"
+      >
+        <div class="carousel-heading">
+          <div>
+            <span class="eyebrow">NUESTROS TRABAJOS</span>
+            <h2 id="sonrisa-title">DEPORTIVO SONRISA</h2>
+            <p>Un estilo deportivo con costuras y detalles que destacan.</p>
+          </div>
+          <div class="carousel-controls">
+            <button
+              class="carousel-arrow"
+              id="sonrisa-prev"
+              type="button"
+              aria-label="Fotos anteriores de Deportivo Sonrisa"
+            >
+              &#8249;
+            </button>
+            <button
+              class="carousel-arrow"
+              id="sonrisa-next"
+              type="button"
+              aria-label="Fotos siguientes de Deportivo Sonrisa"
+            >
+              &#8250;
+            </button>
+          </div>
+        </div>
+        <div
+          class="carousel-track"
+          id="sonrisa-track"
+          aria-label="Carrusel de diseños Deportivo Sonrisa"
+        >
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/1.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 1"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/2.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 2"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/3.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 3"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/4.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 4"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/5.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 5"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/6.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 6"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/7.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 7"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/8.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 8"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/9.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 9"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/10.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 10"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/11.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 11"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa/12.jpg"
+              alt="Cubreasientos deportivo sonrisa, foto 12"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="catalog-section"
+        id="deportivo-sonrisa-continua"
+        aria-labelledby="sonrisa-continua-title"
+      >
+        <div class="carousel-heading">
+          <div>
+            <span class="eyebrow">NUESTROS TRABAJOS</span>
+            <h2 id="sonrisa-continua-title">DEPORTIVO SONRISA CONTINUA</h2>
+            <p>
+              Una variante del estilo deportivo con costuras y líneas continuas.
+            </p>
+          </div>
+          <div class="carousel-controls">
+            <button
+              class="carousel-arrow"
+              id="sonrisa-continua-prev"
+              type="button"
+              aria-label="Fotos anteriores de Deportivo Sonrisa Continua"
+            >
+              &#8249;
+            </button>
+            <button
+              class="carousel-arrow"
+              id="sonrisa-continua-next"
+              type="button"
+              aria-label="Fotos siguientes de Deportivo Sonrisa Continua"
+            >
+              &#8250;
+            </button>
+          </div>
+        </div>
+        <div
+          class="carousel-track"
+          id="sonrisa-continua-track"
+          aria-label="Carrusel de diseños Deportivo Sonrisa Continua"
+        >
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/1.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 1"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/2.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 2"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/3.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 3"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/4.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 4"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/5.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 5"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/6.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 6"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/7.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 7"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/8.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 8"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo-sonrisa-continua/9.jpg"
+              alt="Cubreasientos Deportivo Sonrisa Continua, foto 9"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="catalog-section"
+        id="deportivo-gajeado"
+        aria-labelledby="gajeado-title"
+      >
+        <div class="carousel-heading">
+          <div>
+            <span class="eyebrow">NUESTROS TRABAJOS</span>
+            <h2 id="gajeado-title">DEPORTIVO GAJEADO</h2>
+            <p>Explora algunos ejemplos de este dise&ntilde;o deportivo.</p>
+          </div>
+          <div class="carousel-controls">
+            <button
+              class="carousel-arrow"
+              id="gajeado-prev"
+              type="button"
+              aria-label="Fotos anteriores de Deportivo Gajeado"
+            >
+              &#8249;
+            </button>
+            <button
+              class="carousel-arrow"
+              id="gajeado-next"
+              type="button"
+              aria-label="Fotos siguientes de Deportivo Gajeado"
+            >
+              &#8250;
+            </button>
+          </div>
+        </div>
+        <div
+          class="carousel-track"
+          id="gajeado-track"
+          aria-label="Carrusel de diseños Deportivo Gajeado"
+        >
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo Gajeado/1.jpg"
+              alt="Cubreasientos Deportivo Gajeado, foto 1"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo Gajeado/2.jpg"
+              alt="Cubreasientos Deportivo Gajeado, foto 2"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo Gajeado/3.jpg"
+              alt="Cubreasientos Deportivo Gajeado, foto 3"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo Gajeado/4.jpg"
+              alt="Cubreasientos Deportivo Gajeado, foto 4"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo Gajeado/5.jpg"
+              alt="Cubreasientos Deportivo Gajeado, foto 5"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo Gajeado/6.jpg"
+              alt="Cubreasientos Deportivo Gajeado, foto 6"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Deportivo Gajeado/7.jpg"
+              alt="Cubreasientos Deportivo Gajeado, foto 7"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="catalog-section"
+        id="premium-rombos"
+        aria-labelledby="premium-rombos-title"
+      >
+        <div class="carousel-heading">
+          <div>
+            <span class="eyebrow">NUESTROS TRABAJOS</span>
+            <h2 id="premium-rombos-title">PREMIUM ROMBOS</h2>
+            <p>Conoce algunos ejemplos de este dise&ntilde;o premium.</p>
+          </div>
+          <div class="carousel-controls">
+            <button
+              class="carousel-arrow"
+              id="premium-rombos-prev"
+              type="button"
+              aria-label="Fotos anteriores de Premium Rombos"
+            >
+              &#8249;
+            </button>
+            <button
+              class="carousel-arrow"
+              id="premium-rombos-next"
+              type="button"
+              aria-label="Fotos siguientes de Premium Rombos"
+            >
+              &#8250;
+            </button>
+          </div>
+        </div>
+        <div
+          class="carousel-track"
+          id="premium-rombos-track"
+          aria-label="Carrusel de diseños Premium Rombos"
+        >
+          <figure class="carousel-slide">
+            <img
+              src="Premium Rombos/1.jpg"
+              alt="Cubreasientos Premium Rombos, foto 1"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Premium Rombos/2.jpg"
+              alt="Cubreasientos Premium Rombos, foto 2"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Premium Rombos/3.jpg"
+              alt="Cubreasientos Premium Rombos, foto 3"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Premium Rombos/4.jpg"
+              alt="Cubreasientos Premium Rombos, foto 4"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="carousel-slide">
+            <img
+              src="Premium Rombos/5.jpg"
+              alt="Cubreasientos Premium Rombos, foto 5"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-info">
+        <section class="footer-section">
+          <h3>HORARIO</h3>
+          <p>LUNES A VIERNES<br />10:00 AM &ndash; 6:00 PM</p>
+        </section>
+        <section class="footer-section">
+          <h3>DIRECCI&Oacute;N</h3>
+          <p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=MAURICE%20BARING%20208%20C%2C%20Colonia%20Jardines%20de%20la%20Patria%2C%20Zapopan%2C%20Jalisco"
+              target="_blank"
+              rel="noopener noreferrer"
+              >MAURICE BARING 208 C<br />COLONIA JARDINES DE LA PATRIA<br />ZAPOPAN,
+              JALISCO</a
+            >
+          </p>
+        </section>
+        <section class="footer-section">
+          <h3>TEL&Eacute;FONOS</h3>
+          <p>
+            <a href="tel:+523339668711">3339668711</a><br /><a
+              href="tel:+523316854905"
+              >3316854905</a
+            >
+          </p>
+        </section>
+      </div>
+      <p class="copyright">
+        &copy; 2025 G&Oacute;MEZ CUBRE ASIENTOS Y POLARIZADO
+      </p>
+    </footer>
+    <script>
+      const menu = document.querySelector('.navbar');
+      const menuButton = document.querySelector('.menu-toggle');
+      menuButton.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', isOpen);
+        menuButton.setAttribute(
+          'aria-label',
+          isOpen ? 'Cerrar menu' : 'Abrir menu',
+        );
+      });
+    </script>
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/523339668711"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contactar por WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.52 0 .18 5.34.18 11.9c0 2.1.55 4.14 1.59 5.95L.08 24l6.31-1.66a11.86 11.86 0 0 0 5.68 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.41ZM12.08 21.8h-.01a9.88 9.88 0 0 1-5.03-1.37l-.36-.22-3.75.99 1-3.65-.24-.38a9.84 9.84 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.9-9.9a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.87 1.21 3.07c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34Z"
+        />
+      </svg>
+    </a>
+    <script>
+      const originalsTrack = document.getElementById('originales-track');
+      const originalsStep = () => {
+        const slide = originalsTrack.querySelector('.carousel-slide');
+        return (
+          slide.getBoundingClientRect().width +
+          parseFloat(getComputedStyle(originalsTrack).gap || 0)
+        );
+      };
+      document
+        .getElementById('originales-prev')
+        .addEventListener('click', () => {
+          originalsTrack.scrollBy({
+            left: -originalsStep(),
+            behavior: 'smooth',
+          });
+        });
+      document
+        .getElementById('originales-next')
+        .addEventListener('click', () => {
+          originalsTrack.scrollBy({
+            left: originalsStep(),
+            behavior: 'smooth',
+          });
+        });
+    </script>
+    <script>
+      const sonrisaTrack = document.getElementById('sonrisa-track');
+      const sonrisaStep = () => {
+        const slide = sonrisaTrack.querySelector('.carousel-slide');
+        return (
+          slide.getBoundingClientRect().width +
+          parseFloat(getComputedStyle(sonrisaTrack).gap || 0)
+        );
+      };
+      document.getElementById('sonrisa-prev').addEventListener('click', () => {
+        sonrisaTrack.scrollBy({ left: -sonrisaStep(), behavior: 'smooth' });
+      });
+      document.getElementById('sonrisa-next').addEventListener('click', () => {
+        sonrisaTrack.scrollBy({ left: sonrisaStep(), behavior: 'smooth' });
+      });
+    </script>
+    <script>
+      const sonrisaContinuaTrack = document.getElementById(
+        'sonrisa-continua-track',
+      );
+      const sonrisaContinuaStep = () => {
+        const slide = sonrisaContinuaTrack.querySelector('.carousel-slide');
+        return (
+          slide.getBoundingClientRect().width +
+          parseFloat(getComputedStyle(sonrisaContinuaTrack).gap || 0)
+        );
+      };
+      document
+        .getElementById('sonrisa-continua-prev')
+        .addEventListener('click', () => {
+          sonrisaContinuaTrack.scrollBy({
+            left: -sonrisaContinuaStep(),
+            behavior: 'smooth',
+          });
+        });
+      document
+        .getElementById('sonrisa-continua-next')
+        .addEventListener('click', () => {
+          sonrisaContinuaTrack.scrollBy({
+            left: sonrisaContinuaStep(),
+            behavior: 'smooth',
+          });
+        });
+    </script>
+    <script>
+      const gajeadoTrack = document.getElementById('gajeado-track');
+      const gajeadoStep = () => {
+        const slide = gajeadoTrack.querySelector('.carousel-slide');
+        return (
+          slide.getBoundingClientRect().width +
+          parseFloat(getComputedStyle(gajeadoTrack).gap || 0)
+        );
+      };
+      document.getElementById('gajeado-prev').addEventListener('click', () => {
+        gajeadoTrack.scrollBy({ left: -gajeadoStep(), behavior: 'smooth' });
+      });
+      document.getElementById('gajeado-next').addEventListener('click', () => {
+        gajeadoTrack.scrollBy({ left: gajeadoStep(), behavior: 'smooth' });
+      });
+    </script>
+    <script>
+      const premiumRombosTrack = document.getElementById(
+        'premium-rombos-track',
+      );
+      const premiumRombosStep = () => {
+        const slide = premiumRombosTrack.querySelector('.carousel-slide');
+        return (
+          slide.getBoundingClientRect().width +
+          parseFloat(getComputedStyle(premiumRombosTrack).gap || 0)
+        );
+      };
+      document
+        .getElementById('premium-rombos-prev')
+        .addEventListener('click', () => {
+          premiumRombosTrack.scrollBy({
+            left: -premiumRombosStep(),
+            behavior: 'smooth',
+          });
+        });
+      document
+        .getElementById('premium-rombos-next')
+        .addEventListener('click', () => {
+          premiumRombosTrack.scrollBy({
+            left: premiumRombosStep(),
+            behavior: 'smooth',
+          });
+        });
+    </script>
+  </body>
+</html>
